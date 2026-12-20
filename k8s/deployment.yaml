@@ -16,23 +16,11 @@ spec:
     spec:
       containers:
         - name: demoapp
-          image: YOUR_DOCKERHUB_USERNAME/demoapp:latest
+          image: mayur11001/my-pipeline:latest
           imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 8080
-          readinessProbe:
-            httpGet:
-              path: /health
-              port: 8080
-            initialDelaySeconds: 10
-            periodSeconds: 5
-          livenessProbe:
-            httpGet:
-              path: /health
-              port: 8080
-            initialDelaySeconds: 20
-            periodSeconds: 10
           resources:
             requests:
               cpu: "100m"
